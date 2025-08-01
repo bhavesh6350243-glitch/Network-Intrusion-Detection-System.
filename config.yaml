@@ -1,0 +1,78 @@
+# Network Intrusion Detection System Configuration
+
+# Network Configuration
+network:
+  interface: "Wi-Fi"  # Default interface for Windows
+  promiscuous: false
+  timeout: 1
+  buffer_size: 65536
+  max_packets: 1000
+
+# Detection Configuration
+detection:
+  signature_enabled: true
+  anomaly_enabled: true
+  threshold_multiplier: 2.0
+  baseline_window: 3600  # 1 hour
+  min_packet_rate: 10
+  max_packet_rate: 10000
+
+# Dashboard Configuration
+dashboard:
+  host: "127.0.0.1"
+  port: 5000
+  debug: false
+  auto_reload: true
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  file: "logs/nids.log"
+  max_size: 10485760  # 10MB
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Alert Configuration
+alerts:
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: "your-email@gmail.com"
+    password: "your-app-password"
+    recipients: ["admin@company.com"]
+  
+  webhook:
+    enabled: false
+    url: "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+    timeout: 10
+  
+  console:
+    enabled: true
+    color_output: true
+
+# Database Configuration
+database:
+  path: "data/alerts.db"
+  max_alerts: 10000
+  cleanup_interval: 86400  # 24 hours
+
+# Signature Rules
+signatures:
+  path: "src/rules/signatures.json"
+  auto_reload: true
+  default_severity: "medium"
+
+# Performance Configuration
+performance:
+  max_threads: 4
+  queue_size: 1000
+  packet_timeout: 5
+  alert_timeout: 10
+
+# Security Configuration
+security:
+  allowed_ips: ["127.0.0.1", "192.168.1.0/24"]
+  blocked_ips: []
+  rate_limit: 1000
+  max_payload_size: 65536 
